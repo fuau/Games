@@ -1,0 +1,20 @@
+{
+  "name": "tank-arena-multiplayer",
+  "version": "1.0.0",
+  "description": "3D Browser Multiplayer Tank Arena (Three.js + Node.js WebSockets)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test:sim": "node tests/multiplayer.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "three": "^0.172.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

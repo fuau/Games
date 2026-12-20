@@ -1,0 +1,12 @@
+# Node / Web builds
+node_modules/
+dist/
+.env
+*.log
+
+# Godot editor cache
+.godot/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Tank Arena — 3D Multiplayer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 2D projected overlay for floating nameplates, HP bars, and damage/score popups -->
+    <div id="world-overlay"></div>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="panel leaderboard-panel">
+          <div class="panel-header">
+            <span>STANDINGS</span>
+            <span id="room-badge" class="room-badge">ARENA</span>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+        </div>
+      </div>
+
+      <div class="hud-top-center">
+        <div class="timer-pill">
+          <span id="timer-value">02:30</span>
+          <span id="phase-sublabel" class="phase-sublabel">POINT RUSH</span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="utility-bar">
+          <span id="ping-badge" class="pill-chip">-- ms</span>
+          <button id="mute-btn" class="icon-btn" title="Toggle Sound">SFX ON</button>
+          <button id="leave-btn" class="icon-btn danger" title="Return to Menu">EXIT</button>
+        </div>
+        <div id="kill-feed" class="kill-feed"></div>
+      </div>
+
+      <div class="hud-bottom-center">
+        <div id="powerup-badges" class="powerup-badges"></div>
+        <div class="status-bar panel">
+          <div class="status-row">
+            <span id="player-score-chip" class="score-chip">0 PTS</span>
+            <div class="hp-track">
+              <div id="hp-fill" class="hp-fill"></div>
+              <span id="hp-label" class="hp-label">100 / 100</span>
+            </div>
+            <span id="player-kills-chip" class="kills-chip">0 KILLS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COUNTDOWN / RESPAWN CENTER BANNERS -->
+    <div id="center-banner" class="center-banner hidden">
+      <div id="center-banner-title" class="banner-title">MATCH STARTING</div>
+      <div id="center-banner-value" class="banner-value">3</div>
+    </div>
+
+    <!-- TOUCH CONTROLS (auto-shown only on touch devices during match) -->
+    <div id="touch-controls" class="hidden">
+      <div id="move-stick" class="virtual-stick left">
+        <div id="move-knob" class="stick-knob"></div>
+        <span class="stick-label">MOVE</span>
+      </div>
+      <div class="touch-right-group">
+        <div id="aim-stick" class="virtual-stick right">
+          <div id="aim-knob" class="stick-knob aim"></div>
+          <span class="stick-label">AIM</span>
+        </div>
+        <button id="touch-fire-btn" class="touch-fire-btn" type="button">FIRE</button>
+      </div>
+    </div>
+
+    <!-- TITLE & PUBLIC QUICK-PLAY MODAL -->
+    <div id="menu-overlay" class="modal-overlay">
+      <div class="modal-card">
+        <div class="brand-row">
+          <div class="brand-badge">3D MULTIPLAYER</div>
+          <div id="online-pill" class="online-pill">
+            <span class="dot"></span>
+            <span id="online-count-text">Connecting...</span>
+          </div>
+        </div>
+
+        <h1 class="game-title">TANK ARENA</h1>
+        <p class="game-subtitle">
+          Free-for-All Point Rush &bull; <strong>+1</strong> Coin &bull; <strong>+3</strong> Elimination &bull;
+          <strong>+2</strong> Kill Bounty &bull; 2:30 Match
+        </p>
+
+        <div class="form-grid">
+          <label class="field">
+            <span>CALLSIGN</span>
+            <input id="name-input" type="text" maxlength="14" placeholder="Enter nickname..." autocomplete="off" />
+          </label>
+
+          <div class="field">
+            <span>TANK PAINT</span>
+            <div id="color-swatches" class="color-swatches"></div>
+          </div>
+
+          <div class="field">
+            <span>TURRET COSMETIC</span>
+            <div id="cosmetic-options" class="cosmetic-options"></div>
+          </div>
+        </div>
+
+        <div class="powerup-legend">
+          <span class="legend-chip cyan">SHIELD: Blocks 1 Hit</span>
+          <span class="legend-chip emerald">SPEED: +45% Move</span>
+          <span class="legend-chip orange">RAPID: 2x Fire Rate</span>
+        </div>
+
+        <button id="play-btn" class="primary-btn" type="button">QUICK PLAY</button>
+
+        <div class="controls-hint">
+          <strong>Desktop:</strong> WASD / Arrows to move &bull; Mouse to aim &bull; Click or Space to fire<br />
+          <strong>Mobile:</strong> Left stick moves &bull; Right stick aims (push edge or tap FIRE to shoot)
+        </div>
+      </div>
+    </div>
+
+    <!-- MATCH OVER PODIUM MODAL -->
+    <div id="matchover-overlay" class="modal-overlay hidden">
+      <div class="modal-card matchover-card">
+        <div class="brand-badge gold">MATCH COMPLETE</div>
+        <h2 id="winner-headline" class="winner-headline">VICTORY!</h2>
+        <div id="rematch-countdown" class="rematch-sub">Next match starting in 10s...</div>
+
+        <div id="final-scoreboard" class="final-scoreboard"></div>
+
+        <div class="modal-actions">
+          <button id="play-again-btn" class="primary-btn" type="button">NEXT MATCH NOW</button>
+          <button id="customize-btn" class="secondary-btn" type="button">CUSTOMIZE</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
